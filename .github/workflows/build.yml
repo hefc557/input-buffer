@@ -1,0 +1,24 @@
+name: Build Mod
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    name: Build (Windows, Geode 6 / GD 2.2091)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the mod
+        id: build
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          bindings-ref: de0cf45c38ef5c2afa10ac78ec43239cdaf98d3c
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ai.predictivebuffer (Geode 6 - GD 2.2091)
+          path: ${{ steps.build.outputs.build-output }}
